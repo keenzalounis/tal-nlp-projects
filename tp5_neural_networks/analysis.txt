@@ -1,0 +1,23 @@
+﻿Q1. What did Part A teach you that is harder to see directly in NumPy or PyTorch?
+
+Part A made the chain rule visible step by step. With Python lists, every quantity is explicit: z, h, s, p, ds, dz, dW1, db1, dw2 and db2. This makes it easier to understand why the error term p - y is propagated backward through the second layer, then through ReLU, then into W1.
+
+Q2. What part of the NumPy implementation was the most delicate: shapes, broadcasting, batching, or gradients?
+
+The most delicate part was the combination of shapes and gradients. In particular, W1 has shape m x d, a batch X has shape B x d, so the forward pass uses X @ W1.T. In the backward pass, the corresponding gradient has to be dZ.T @ X to recover shape m x d. A small transposition error gives wrong dimensions or wrong learning.
+
+Q3. Why is PyTorch implementation usually shorter?
+
+PyTorch is shorter because it computes gradients automatically. The code only defines the forward pass and the training loop; BCEWithLogitsLoss handles the stable sigmoid plus binary cross-entropy, and loss.backward() computes the backward pass without manually writing all matrix derivatives.
+
+Q4. Did NumPy and PyTorch reach similar dev/test scores? If not, why might they differ?
+
+They reached similar scores. NumPy obtained dev macro-F1 0.627542 and test macro-F1 0.623961. PyTorch obtained dev macro-F1 0.631184 and test macro-F1 0.628322. The small difference can come from different parameter initialization, numerical details, and the exact implementation of the loss and updates.
+
+Q5. Compare your best one-hidden-layer network with your logistic-regression baseline from TP3/TP4.
+
+The PyTorch MLP is slightly better than the TP3 logistic-regression baseline from the previous run with similar subword features. TP3 logistic regression had dev macro-F1 around 0.607968, while the best TP5 MLP has dev macro-F1 0.631184. This suggests that the hidden layer adds useful nonlinear combinations of subword-count features.
+
+Q6. Give one error type that the neural model seems to handle better, and one that remains difficult.
+
+The neural model seems better at examples where several weak sentiment indicators must be combined, because the hidden layer can learn interactions between features. A difficult remaining error type is reviews with contrast or irony, for example sentences containing both positive and negative words, because bag-of-subword counts still lose much of the sentence structure.

@@ -1,0 +1,41 @@
+﻿***resultat de python main.py --data data --model majority --merges 200 --vocab_size 5000
+
+DEV  accuracy: 0.500000
+DEV  macro_f1: 0.333333
+DEV  confusion: TP=2500 FP=2500 TN=0 FN=0
+TEST accuracy: 0.500000
+TEST macro_f1: 0.333333
+TEST confusion: TP=12500 FP=12500 TN=0 FN=0
+
+
+***resultat de python main.py --data data --model lexicon --merges 200 --vocab_size 5000
+
+DEV  accuracy: 0.505200
+DEV  macro_f1: 0.490688
+DEV  confusion: TP=841 FP=815 TN=1685 FN=1659
+TEST accuracy: 0.505840
+TEST macro_f1: 0.492113
+TEST confusion: TP=4268 FP=4122 TN=8378 FN=8232
+
+
+***resultat de python main.py --data data --model nb --merges 200 --vocab_size 5000 --alpha 1.0
+
+DEV  accuracy: 0.616600
+DEV  macro_f1: 0.616119
+DEV  confusion: TP=1630 FP=1047 TN=1453 FN=870
+TEST accuracy: 0.610840
+TEST macro_f1: 0.610738
+TEST confusion: TP=7838 FP=5067 TN=7433 FN=4662
+
+
+***resultat de python main.py --data data --model nb --merges 200 --vocab_size 5000 --tune_alpha --alpha_grid 0.1,0.5,1.0,2.0
+
+DEV  accuracy: 0.616600
+DEV  macro_f1: 0.616119
+DEV  confusion: TP=1630 FP=1047 TN=1453 FN=870
+TEST accuracy: 0.610720
+TEST macro_f1: 0.610617
+TEST confusion: TP=7837 FP=5069 TN=7431 FN=4663
+
+
+Remarque: les donnees utilisees viennent de tal/tp/l3-tal-tp1/l3-tal-tp1/data. La ligne finale parasite de dev.tsv (",,,,,,,,,,,,,,,,") a ete ignoree dans une copie locale de test pour pouvoir executer les commandes.

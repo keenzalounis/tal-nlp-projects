@@ -1,0 +1,80 @@
+﻿B1. Tokens avec les poids les plus positifs et negatifs pour la regression logistique
+
+20 poids les plus positifs:
+1. and </w> : 0.113694
+2. in </w> : 0.065758
+3. great </w> : 0.052467
+4. is </w> : 0.049743
+5. best </w> : 0.044684
+6. very </w> : 0.041692
+7. his </w> : 0.041110
+8. it </w> : 0.040818
+9. of </w> : 0.040162
+10. y </w> : 0.039053
+11. an : 0.037341
+12. as </w> : 0.034576
+13. love </w> : 0.031868
+14. i : 0.031784
+15. ic </w> : 0.029588
+16. c : 0.027041
+17. my </w> : 0.026093
+18. 's </w> : 0.026016
+19. t : 0.025946
+20. t : 0.025581
+
+20 poids les plus negatifs:
+1. ?</w> : -0.108150
+2. bad </w> : -0.075657
+3. to </w> : -0.061677
+4. .</w> : -0.056612
+5. worst </w> : -0.049447
+6. movie </w> : -0.048855
+7. no </w> : -0.044965
+8. was </w> : -0.044866
+9. but </w> : -0.044049
+10. this </w> : -0.041264
+11. there </w> : -0.037037
+12. *</w> : -0.035205
+13. "</w> : -0.035137
+14. not </w> : -0.034564
+15. -</w> : -0.033009
+16. even </w> : -0.032098
+17. '</w> : -0.032083
+18. they </w> : -0.032081
+19. be </w> : -0.030427
+20. ed </w> : -0.028690
+
+B2. Comparaison regression logistique et Naif Bayes sur dev
+
+Macro-F1 dev Naif Bayes: 0.636252
+Macro-F1 dev regression logistique: 0.607968
+
+Dans cette experience, Naif Bayes est meilleur que la regression logistique sur dev. Les poids les plus forts de la regression logistique ressemblent partiellement aux log-odds de Naif Bayes: great, best et love sont positifs dans les deux modeles, tandis que worst, bad, no, even et ?</w> sont negatifs. La regression logistique donne aussi beaucoup de poids a des tokens frequents ou de ponctuation, ce qui montre que ses poids ne sont pas exactement les memes que les log-odds de Naif Bayes.
+
+10 faux positifs de la regression logistique sur dev:
+1. Lois Weber, self proclaimed missionary via the cinema, wrote, directed and produced other films on controversial subjects...
+2. I just don't get some of the big premises of this episode - that Miranda is so remarkable...
+3. Not that I tinkle myself with glee at the sight of realistic blood shed, but when I put a DVD in expecting a bloodbath...
+4. CLASS OF '61 Aspect ratio: 1.33:1 Sound format: Stereo In 1861...
+5. Dolph Lundgren stars as Murray Wilson an alcoholic ex-cop who gets involved with a serial killer...
+6. While I certainly consider The Exorcist to be a horror classic, I have to admit that I don't hold it in quite as high regard...
+7. A truly unpleasant film. While Rick Baker's special effects are quite impressive, it has no other redeeming features...
+8. Unhinged was part of the Video Nasty censorship film selection that the UK built up in the 80's...
+9. This makes the third Errol Morris movie I've seen, and I'm increasingly not liking his style...
+10. This movie was terrible. The first half hour is much like a bad version of A Clockwork Orange...
+
+10 faux negatifs de la regression logistique sur dev:
+1. John Waters has given us a genuinely enjoyable film. This certainly isn't without its shocking Waters-esque moments...
+2. A winters day, 28th December 1986, two bored 14 year olds hire a movie...
+3. I'd waited for some years before this movie finally got released in England, but was in many ways very pleased...
+4. I don't remember this film getting a cinema release over here. I only saw it when it came onto cable...
+5. For years we've been watching every horror film that comes out, from the dull Hollywood retreads...
+6. The Thing About my Folks came in as a surprise. We had no idea about what to expect...
+7. I liked Antz, but loved A Bug's Life. The animation that was put into this paid off...
+8. Hundstage is Seidl's first fiction film. The actors are very good especially the non-professional actors...
+9. There are so many Hollywood movies made now that are not only torture to watch, but also have no bearing on anyone's life...
+10. I know that there are some purists out there who dislike anything that is not exactly like the original...
+
+B3. Verification de debogage utile
+
+Une verification utile a ete de controler le comportement au depart avec w = 0 et b = 0. Dans ce cas, tous les scores valent 0, les probabilites valent 0.5, la prediction vaut 1 avec la regle p >= 0.5, et la loss moyenne est proche de -log(0.5), donc 0.693. Cela permet de verifier le passage score, sigmoid, prediction et loss avant de lancer la descente de gradient complete.

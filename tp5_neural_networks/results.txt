@@ -1,0 +1,33 @@
+﻿***resultat de python pure_python_toy_mlp.py
+
+TOY initial_loss: 0.694215
+TOY final_loss: 0.001427
+TOY predictions: [0, 1, 1, 1]
+
+
+***resultat de python numpy_mlp.py --data data --feature_set subword --merges 200 --vocab_size 500 --epochs 20 --batch_size 128 --tune --hidden_grid 16,32 --lr_grid 0.05,0.01
+
+IMPLEMENTATION: numpy
+HIDDEN_SIZE: 32
+LEARNING_RATE: 0.05
+BEST_EPOCH: 17
+DEV accuracy: 0.628400
+DEV macro_f1: 0.627542
+DEV confusion: TP=1451 FP=809 TN=1691 FN=1049
+TEST accuracy: 0.624840
+TEST macro_f1: 0.623961
+TEST confusion: TP=7206 FP=4085 TN=8415 FN=5294
+
+
+***resultat de python pytorch_mlp.py --data data --feature_set subword --merges 200 --vocab_size 500 --epochs 20 --batch_size 128 --tune --hidden_grid 16,32 --lr_grid 0.05,0.01
+
+IMPLEMENTATION: pytorch
+HIDDEN_SIZE: 32
+LEARNING_RATE: 0.05
+BEST_EPOCH: 9
+DEV accuracy: 0.631600
+DEV macro_f1: 0.631184
+DEV confusion: TP=1663 FP=1005 TN=1495 FN=837
+TEST accuracy: 0.628480
+TEST macro_f1: 0.628322
+TEST confusion: TP=8114 FP=4902 TN=7598 FN=4386
