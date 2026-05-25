@@ -182,7 +182,3 @@ Avec ce projet, j'ai appris à :
 La leçon principale est que le choix du modèle compte, mais que la représentation du texte compte autant. Même un réseau de neurones reste limité face à l'ironie, la négation ou les phrases complexes si les features ignorent l'ordre des mots.
 
 Ce projet m'a aussi permis de mieux comprendre comment présenter un travail technique : garder les résultats, expliquer les choix, comparer les modèles et documenter les limites. C'est important car un bon projet ne se résume pas au code : il faut aussi pouvoir expliquer ce qui a été fait et pourquoi.
-
-## 9. Remarque sur le TP4
-
-Dans le dossier local, j'ai trouvé les rendus TP1, TP2, TP3 et TP5, ainsi qu'un sujet de TP4. Je n'ai pas trouvé de dossier `rendu_tp4`. Le projet présente donc les rendus disponibles localement et considère le TP5 comme la suite neuronale des modèles précédents.
