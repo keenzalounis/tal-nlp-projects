@@ -1,10 +1,16 @@
 # Rapport : analyse de sentiments avec des modèles TAL
 
+**Projet réalisé par Kenza Lounis**
+
+Ce rapport présente un projet de TAL/NLP construit à partir de plusieurs TP. L'objectif est de montrer une progression complète, depuis les premières baselines jusqu'aux modèles neuronaux, en expliquant à la fois le code, les résultats et les apprentissages.
+
 ## 1. Objectif du projet
 
 L'objectif de ce projet est de construire et comparer plusieurs modèles de classification de sentiments sur des critiques de films IMDb. La tâche est une classification binaire : chaque critique doit être prédite comme positive (`1`) ou négative (`0`).
 
 Le projet a été construit progressivement à travers plusieurs TP de TAL. Chaque TP ajoute une brique au même pipeline : prétraitement, tokenisation en sous-mots, vectorisation, entraînement d'un modèle, évaluation et analyse.
+
+Pour un recruteur, ce projet met en avant plusieurs compétences : programmation Python, compréhension des modèles de machine learning, manipulation de données textuelles, évaluation expérimentale, analyse critique des résultats et utilisation de bibliothèques comme NumPy et PyTorch.
 
 ## 2. Données et prétraitement
 
@@ -175,7 +181,8 @@ Avec ce projet, j'ai appris à :
 
 La leçon principale est que le choix du modèle compte, mais que la représentation du texte compte autant. Même un réseau de neurones reste limité face à l'ironie, la négation ou les phrases complexes si les features ignorent l'ordre des mots.
 
+Ce projet m'a aussi permis de mieux comprendre comment présenter un travail technique : garder les résultats, expliquer les choix, comparer les modèles et documenter les limites. C'est important car un bon projet ne se résume pas au code : il faut aussi pouvoir expliquer ce qui a été fait et pourquoi.
+
 ## 9. Remarque sur le TP4
 
 Dans le dossier local, j'ai trouvé les rendus TP1, TP2, TP3 et TP5, ainsi qu'un sujet de TP4. Je n'ai pas trouvé de dossier `rendu_tp4`. Le projet présente donc les rendus disponibles localement et considère le TP5 comme la suite neuronale des modèles précédents.
-

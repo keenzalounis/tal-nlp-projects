@@ -1,6 +1,18 @@
 # Analyse de sentiments avec des modèles TAL
 
+**Projet réalisé par Kenza Lounis**
+
 Ce projet regroupe plusieurs TP de TAL autour d'une même tâche : classer des critiques de films IMDb en avis positifs ou négatifs. Le travail suit une progression complète : prétraitement du texte, tokenisation en sous-mots avec BPE, vectorisation, modèles de base, Naive Bayes, régression logistique, puis réseaux de neurones avec NumPy et PyTorch.
+
+L'objectif de ce dépôt est de présenter un projet NLP complet et progressif, avec du code Python, des résultats expérimentaux et un rapport expliquant les choix techniques. Il montre ma capacité à construire une chaîne de traitement de texte de bout en bout, à implémenter des modèles de machine learning et à analyser leurs performances.
+
+## Ce que le projet montre
+
+- Construction d'un pipeline TAL complet : lecture des données, prétraitement, BPE, vocabulaire, vectorisation.
+- Implémentation de modèles classiques : baseline majoritaire, heuristique lexicale, Naive Bayes, régression logistique.
+- Implémentation de modèles neuronaux : MLP NumPy et MLP PyTorch.
+- Évaluation rigoureuse avec accuracy, macro-F1 et matrices de confusion.
+- Analyse des erreurs et comparaison entre modèles.
 
 ## Structure du projet
 
@@ -36,6 +48,8 @@ La progression des modèles est visible dans les scores :
 - Régression logistique : environ `0.608` macro-F1 sur le run TP3.
 - MLP PyTorch : environ `0.631` macro-F1 sur dev et `0.628` sur test.
 
+Ces résultats montrent une évolution logique : les modèles simples servent de référence, Naive Bayes apporte une forte amélioration, puis les réseaux de neurones permettent d'explorer des combinaisons non linéaires de features.
+
 ## Compétences travaillées
 
 - Prétraitement et tokenisation de textes.
@@ -45,4 +59,3 @@ La progression des modèles est visible dans les scores :
 - Implémentation de modèles classiques et neuronaux.
 - Réglage d'hyperparamètres sur un jeu de développement.
 - Analyse d'erreurs et comparaison de modèles.
-
